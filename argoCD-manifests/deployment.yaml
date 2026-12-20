@@ -1,0 +1,27 @@
+Deployment
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mydeployment
+spec:
+  replicas: 3
+  selector:
+   matchLabels:
+     app: myapp
+  template:
+   metadata:
+    labels: 
+      app: myapp
+   spec:
+    containers:
+    - name: container
+      image: nginxdemos/hello:0.4
+      volumeMounts:
+      - name: sharedvol 
+        mountPath: /mycontainer
+
+    volumes:
+    - name: sharedvol
+      hostPath:  
+       path: /mydeployvol/
+       type: DirectoryOrCreate
